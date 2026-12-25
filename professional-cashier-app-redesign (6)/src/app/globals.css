@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --color-ink: #18200f;
+  --color-leaf: #4a7821;
+  --color-leaf-dark: #375b18;
+  --color-pupus: #a8d46f;
+  --color-soft: #e6f2d6;
+  --color-canvas: #f3f7ee;
+  --color-line: #dbe5d1;
+  --color-muted: #59654f;
+  --color-danger: #b03024;
+  --color-danger-soft: #fbe9e6;
+  --color-wait: #7a5300;
+  --color-wait-soft: #fff1cc;
+}
+
+@layer base {
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    word-spacing: 0.08em;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+  button,
+  input {
+    word-spacing: inherit;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-leaf);
+    outline-offset: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-pupus);
+  }
+}
+
+dialog[open] {
+  animation: rise 0.18s ease-out;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  dialog[open] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Struk thermal 58 mm */
+#receipt {
+  display: none;
+}
+@page {
+  margin: 0;
+}
+@media print {
+  body {
+    background: #fff;
+  }
+  #app {
+    display: none !important;
+  }
+  #receipt {
+    display: block;
+    width: 58mm;
+    padding: 2mm 3mm 6mm;
+    font: 11px/1.4 "Courier New", monospace;
+    color: #000;
+    word-spacing: 0;
+    white-space: pre-wrap;
+  }
+  #receipt hr {
+    border: 0;
+    border-top: 1px dashed #000;
+    margin: 5px 0;
+  }
+  #receipt .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  #receipt .row > :last-child {
+    white-space: nowrap;
+  }
+}

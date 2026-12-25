@@ -1,0 +1,1 @@
+ALTER TABLE "orders" ADD COLUMN "cleared" boolean DEFAULT false NOT NULL;
